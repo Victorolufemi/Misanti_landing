@@ -16,6 +16,7 @@ import {
   get,
   hero,
   promise,
+  RELEASE_LABEL,
   sample,
   steps,
   tried,
@@ -56,7 +57,7 @@ function Header() {
       </a>
       <div className="header-right">
         <span className="header-date">
-          <i className="pulse" aria-hidden="true" /> List drops 6 December
+          <i className="pulse" aria-hidden="true" /> List drops {RELEASE_LABEL}
         </span>
         <CtaButton source="header" className="btn btn-fill btn-sm" />
       </div>

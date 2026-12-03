@@ -10,8 +10,8 @@ export const contact = {
 };
 
 /** Release date of the list — drives the live countdown. */
-export const RELEASE_DATE_ISO = "2026-12-06T09:00:00+01:00";
-export const RELEASE_LABEL = "6 December";
+export const RELEASE_DATE_ISO = "2026-12-18T09:00:00+01:00";
+export const RELEASE_LABEL = "18 December";
 export const PRICE = "₦24,000";
 
 export const cta = {

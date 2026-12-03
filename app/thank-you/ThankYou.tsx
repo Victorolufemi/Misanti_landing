@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { Countdown, MotionInit } from "@/components/Interactive";
 import { Wordmark } from "@/components/Wordmark";
-import { contact, thankYou, whatsappLink } from "@/lib/content";
+import { contact, RELEASE_LABEL, thankYou, whatsappLink } from "@/lib/content";
 
 export function ThankYou() {
   const [who, setWho] = useState<{ firstName: string; email: string } | null>(null);
@@ -67,7 +67,7 @@ export function ThankYou() {
             {thankYou.button}
           </a>
           <p className="ty-note">
-            So our message reaches you on 6 December, and so you can ask us anything before then.
+            So our message reaches you on {RELEASE_LABEL}, and so you can ask us anything before then.
             {who?.email ? (
               <>
                 {" "}

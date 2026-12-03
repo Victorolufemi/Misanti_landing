@@ -235,7 +235,7 @@ export function StickyBar() {
     <div className="sticky-bar">
       <div>
         <strong>₦24,000</strong>
-        <span>Pay only on 6 Dec</span>
+        <span>Pay only on 18 Dec</span>
       </div>
       <CtaButton source="sticky" className="btn btn-fill btn-sm" />
     </div>
