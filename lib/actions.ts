@@ -78,6 +78,16 @@ export async function joinWaitlist(
         body: JSON.stringify(entry),
       });
       if (!res.ok) throw new Error(`Webhook responded ${res.status}`);
+      // Apps Script answers 200 even on failure (and Google's sign-in page is 200
+      // too when the deployment isn't public), so require its explicit { ok: true }.
+      const body = await res.text();
+      let ok = false;
+      try {
+        ok = JSON.parse(body)?.ok === true;
+      } catch {
+        /* not JSON — e.g. a Google sign-in or error page */
+      }
+      if (!ok) throw new Error(`Webhook did not confirm the signup: ${body.slice(0, 300)}`);
     } else {
       const dir = path.join(process.cwd(), "data");
       await mkdir(dir, { recursive: true });

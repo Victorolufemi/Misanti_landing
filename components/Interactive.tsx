@@ -180,24 +180,30 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
 }
 
 /* ------------------------------------------------------------------ */
-/*  Video frame — plays NEXT_PUBLIC_VIDEO_URL when set                 */
+/*  Video frame — the Misanti video in /public/video, or               */
+/*  NEXT_PUBLIC_VIDEO_URL (YouTube/Vimeo/.mp4) when that is set         */
 /* ------------------------------------------------------------------ */
 
+const LOCAL_VIDEO = "/video/misanti.mp4"; // portrait 9:16, 1 min
+const LOCAL_POSTER = "/video/misanti-poster.jpg";
+
 export function VideoFrame() {
-  const url = process.env.NEXT_PUBLIC_VIDEO_URL ?? "";
+  const custom = process.env.NEXT_PUBLIC_VIDEO_URL ?? "";
+  const url = custom || LOCAL_VIDEO;
+  const poster = custom ? undefined : LOCAL_POSTER;
   const [playing, setPlaying] = useState(false);
   const isFile = /\.(mp4|webm|mov)(\?|$)/i.test(url);
 
   return (
     <div className="reveal video-reveal">
-    <div className={`video ${playing ? "playing" : ""}`}>
+    <div className={`video ${custom ? "" : "portrait"} ${playing ? "playing" : ""}`}>
       <span className="corner tl" />
       <span className="corner tr" />
       <span className="corner bl" />
       <span className="corner br" />
       {playing && url ? (
         isFile ? (
-          <video src={url} controls autoPlay playsInline />
+          <video src={url} poster={poster} controls autoPlay playsInline />
         ) : (
           <iframe
             src={`${url}${url.includes("?") ? "&" : "?"}autoplay=1`}
@@ -212,6 +218,7 @@ export function VideoFrame() {
           className="video-poster"
           onClick={() => url && setPlaying(true)}
           aria-label={url ? "Play video" : "Video coming soon"}
+          style={poster ? { backgroundImage: `url(${poster})` } : undefined}
         >
           <span className="play">
             <svg viewBox="0 0 24 24" aria-hidden="true">
