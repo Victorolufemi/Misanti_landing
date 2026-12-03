@@ -6,7 +6,7 @@
 export const contact = {
   whatsapp: "2349135355926",
   whatsappDisplay: "+234 913 535 5926",
-  email: "misantiagency@gmail.com",
+  email: "admin@misantiagency.com",
 };
 
 /** Release date of the list — drives the live countdown. */
