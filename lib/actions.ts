@@ -5,6 +5,7 @@ import { appendFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 import { headers } from "next/headers";
 import { z } from "zod";
+import { sendWelcomeEmail } from "@/lib/welcome-email";
 
 export type WaitlistResult =
   | { status: "ok"; firstName: string; email: string }
@@ -100,6 +101,13 @@ export async function joinWaitlist(
       message: "Something went wrong on our side. Please try again, or message us on WhatsApp.",
       values,
     };
+  }
+
+  // The signup is saved; a failed welcome email is logged but never shown as an error.
+  try {
+    await sendWelcomeEmail(parsed.data.firstName, parsed.data.email);
+  } catch (err) {
+    console.error("[waitlist] welcome email failed", err);
   }
 
   return { status: "ok", firstName: parsed.data.firstName, email: parsed.data.email };

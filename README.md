@@ -26,7 +26,10 @@ site (same colour tokens, Cormorant Garamond + Jost, grain + gold icon field).
 - `WAITLIST_WEBHOOK_URL` — signups are POSTed here as JSON (Google Sheet via Apps
   Script, Zapier, Make…). Without it, signups go to `data/waitlist.jsonl`, which only
   works locally — set the webhook before deploying to Render.
-- `NEXT_PUBLIC_VIDEO_URL` — YouTube/Vimeo embed URL or .mp4 for the video block.
+- `NEXT_PUBLIC_VIDEO_URL` — YouTube/Vimeo embed URL or .mp4 for the video block
+  (defaults to `public/video/misanti.mp4`).
+- `BREVO_API_KEY` — sends each signup a welcome email through Brevo, from
+  `MAIL_FROM` (default `admin@misantiagency.com`). Without it no email is sent.
 
 ## Waitlist → Google Sheet
 

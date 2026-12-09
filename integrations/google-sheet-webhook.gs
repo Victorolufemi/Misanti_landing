@@ -24,7 +24,9 @@ const SHEET_NAME = "Waitlist";
 const HEADERS = ["Joined at", "First name", "WhatsApp", "Email", "Source", "ID", "Welcome email"];
 
 /* ---- Welcome email: edit these if the details change -------------------- */
-const SEND_WELCOME_EMAIL = true;
+// Off: the website now sends the welcome email through Brevo (from admin@misantiagency.com).
+// Set to true only if you stop using Brevo and want Gmail to send it instead.
+const SEND_WELCOME_EMAIL = false;
 const SENDER_NAME = "Misanti";
 const REPLY_TO = "admin@misantiagency.com"; // replies land in the Zoho inbox
 const RELEASE_LABEL = "18 December";
