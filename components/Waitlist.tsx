@@ -12,6 +12,7 @@ import {
   type ReactNode,
 } from "react";
 import { joinWaitlist, type WaitlistResult } from "@/lib/actions";
+import { trackLead } from "@/components/MetaPixel";
 import { cta } from "@/lib/content";
 
 /* ------------------------------------------------------------------ */
@@ -91,6 +92,7 @@ export function WaitlistForm({ source, autoFocus }: { source: string; autoFocus?
 
   useEffect(() => {
     if (state?.status === "ok") {
+      trackLead(source);
       try {
         sessionStorage.setItem(
           "misanti-waitlist",
@@ -101,7 +103,7 @@ export function WaitlistForm({ source, autoFocus }: { source: string; autoFocus?
       }
       router.push("/thank-you");
     }
-  }, [state, router]);
+  }, [state, router, source]);
 
   return (
     <form action={action} className="wl-form" noValidate>
