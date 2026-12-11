@@ -15,7 +15,10 @@ export function welcomeEmailEnabled() {
 
 export async function sendWelcomeEmail(firstName: string, email: string) {
   const apiKey = process.env.BREVO_API_KEY;
-  if (!apiKey) return;
+  if (!apiKey) {
+    console.warn("[waitlist] welcome email skipped: BREVO_API_KEY is not set");
+    return;
+  }
 
   const fromEmail = process.env.MAIL_FROM || contact.email;
   const fromName = process.env.MAIL_FROM_NAME || "Blessing from Misanti";
@@ -38,6 +41,8 @@ export async function sendWelcomeEmail(firstName: string, email: string) {
   if (!res.ok) {
     throw new Error(`Brevo responded ${res.status}: ${(await res.text()).slice(0, 300)}`);
   }
+  const { messageId } = (await res.json().catch(() => ({}))) as { messageId?: string };
+  console.log(`[waitlist] welcome email accepted by Brevo (messageId ${messageId ?? "unknown"})`);
 }
 
 const esc = (s: string) =>

@@ -103,6 +103,8 @@ export async function joinWaitlist(
     };
   }
 
+  console.log(`[waitlist] signup saved (id ${entry.id}, source ${entry.source})`);
+
   // The signup is saved; a failed welcome email is logged but never shown as an error.
   try {
     await sendWelcomeEmail(parsed.data.firstName, parsed.data.email);
